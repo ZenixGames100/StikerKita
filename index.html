@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Gaya Khusus HP (< 768px) + Modal Studio -->
+  <!-- Gaya Khusus HP (< 768px) -->
   <style>
     @media (max-width: 767.98px) {
       @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
@@ -279,9 +279,65 @@
         color: #1e1b4b !important;
         border: 1.5px solid #1f2937 !important;
       }
+
+      /* Ruang nyaman di dalam modal & kartu stiker HP */
+      .studio-modal {
+        padding: 18px !important;
+      }
+
+      .studio-head {
+        margin-bottom: 14px !important;
+      }
+
+      .studio-close {
+        padding: 6px 12px !important;
+      }
+
+      .studio-tabs {
+        gap: 6px !important;
+        margin-bottom: 14px !important;
+      }
+
+      .studio-tab {
+        padding: 8px 6px !important;
+      }
+
+      .studio-field {
+        margin-bottom: 12px !important;
+      }
+
+      .studio-field label {
+        margin-bottom: 6px !important;
+      }
+
+      .studio-input,
+      .studio-select {
+        padding: 10px 12px !important;
+      }
+
+      .btn-primary,
+      .btn-secondary,
+      .btn-ghost,
+      .btn-mini {
+        padding: 9px 12px !important;
+      }
+
+      .sticker-item {
+        padding: 12px !important;
+        gap: 8px !important;
+      }
+
+      .sticker-badge {
+        padding: 3px 8px !important;
+      }
+
+      .wa-box,
+      .wa-pick-item {
+        padding: 12px !important;
+      }
     }
 
-    /* Gaya Modal Studio (Berlaku di HP & Laptop) */
+    /* Gaya Modal Studio, WhatsApp & Daftar Stiker (Laptop & HP) */
     .studio-backdrop {
       position: fixed;
       inset: 0;
@@ -299,8 +355,8 @@
 
     .studio-modal {
       width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
+      max-width: 560px;
+      max-height: 88vh;
       overflow-y: auto;
       background: #ffffff;
       border: 2px solid #1f2937;
@@ -326,9 +382,11 @@
       background: #f3f4f6;
       border: 2px solid #1f2937;
       border-radius: 8px;
-      padding: 4px 10px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      color: #111827;
     }
 
     .studio-tabs {
@@ -346,6 +404,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      color: #111827;
       box-shadow: 2px 2px 0px #1f2937;
     }
 
@@ -362,15 +421,18 @@
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 6px;
+      color: #111827;
     }
 
-    .studio-input, .studio-select {
+    .studio-input,
+    .studio-select {
       width: 100%;
       border: 2px solid #1f2937;
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       font-size: 13px;
       background: #f9fafb;
+      color: #111827;
     }
 
     .preview-box {
@@ -380,8 +442,8 @@
     }
 
     #stickerCanvas {
-      width: 220px;
-      height: 220px;
+      width: 210px;
+      height: 210px;
       border: 2px solid #1f2937;
       border-radius: 12px;
       background: #ffffff;
@@ -392,10 +454,12 @@
       gap: 10px;
       flex-wrap: wrap;
       margin-top: 14px;
+      align-items: center;
     }
 
     .btn-primary {
       flex: 1;
+      min-width: 140px;
       background: #4f46e5;
       color: #ffffff;
       border: 2px solid #1f2937;
@@ -419,32 +483,201 @@
       box-shadow: 2px 2px 0px #1f2937;
     }
 
+    .btn-ghost {
+      background: #f3f4f6;
+      color: #111827;
+      border: 2px solid #1f2937;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini {
+      background: #fef08a;
+      color: #111827;
+      border: 1.5px solid #1f2937;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .wa-box {
+      background: #f9fafb;
+      border: 2px solid #1f2937;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .wa-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .wa-status-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #1f2937;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .wa-status-pill.connected {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .wa-note {
+      font-size: 12px;
+      color: #4b5563;
+      line-height: 1.45;
+    }
+
+    .wa-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wa-section-title h3 {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .wa-count {
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef08a;
+      border: 1.5px solid #1f2937;
+      border-radius: 8px;
+      padding: 3px 8px;
+    }
+
+    .wa-pick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .wa-pick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid #1f2937;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .wa-pick-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .wa-pick-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1.5px solid #1f2937;
+      object-fit: cover;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .wa-pick-info {
+      min-width: 0;
+    }
+
+    .wa-pick-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-pick-cat {
+      font-size: 11px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .wa-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #d1d5db;
+    }
+
     .sticker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .sticker-grid {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      }
     }
 
     .sticker-item {
       background: #ffffff;
       border: 2px solid #1f2937;
       border-radius: 12px;
-      padding: 10px;
+      padding: 12px;
       box-shadow: 2px 2px 0px #1f2937;
       display: flex;
       flex-direction: column;
       gap: 8px;
       text-align: left;
+      overflow: hidden;
     }
 
-    .sticker-item img, .sticker-item video {
+    .sticker-item img,
+    .sticker-item video {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       border-radius: 8px;
       border: 1.5px solid #1f2937;
       background: #f3f4f6;
+      display: block;
+    }
+
+    .sticker-item audio {
+      width: 100%;
+      height: 36px;
+      display: block;
     }
 
     .sticker-meta {
@@ -452,6 +685,7 @@
       font-weight: 700;
       color: #111827;
       word-break: break-word;
+      line-height: 1.35;
     }
 
     .sticker-badge {
@@ -459,10 +693,11 @@
       font-size: 10px;
       font-weight: 800;
       background: #e5e7eb;
-      border: 1px solid #1f2937;
+      border: 1.5px solid #1f2937;
       border-radius: 6px;
-      padding: 2px 6px;
+      padding: 3px 8px;
       width: fit-content;
+      color: #111827;
     }
   </style>
 </head>
@@ -487,7 +722,7 @@
           <i data-lucide="home"></i>
           <span>Home</span>
         </a>
-        <a href="#" class="side-link">
+        <a href="#" class="side-link" onclick="event.preventDefault(); openStudio('foto');">
           <i data-lucide="wrench"></i>
           <span>Tools</span>
         </a>
@@ -529,7 +764,7 @@
 
           <!-- Grid Kartu Menu (WhatsApp & Tools) -->
           <section class="menu-grid">
-            <div class="grid-card">
+            <div class="grid-card" onclick="openWhatsAppModal()">
               <div class="card-top">
                 <div class="card-icon green">
                   <i data-lucide="message-circle"></i>
@@ -537,7 +772,7 @@
                 <span class="badge-mini">WA</span>
               </div>
               <h3>WhatsApp</h3>
-              <span class="status-text">Belum ditautkan</span>
+              <span class="status-text" id="waCardStatus">Belum ditautkan</span>
             </div>
 
             <div class="grid-card" onclick="openStudio('foto')">
@@ -595,19 +830,56 @@
 
   </div>
 
+  <!-- MODAL WHATSAPP (PERANGKAT TERTAUT + PILIH YANG UDAH KITA BUAT + SELESAI) -->
+  <div class="studio-backdrop" id="waModal">
+    <div class="studio-modal">
+      <div class="studio-head">
+        <h2>WhatsApp</h2>
+        <button type="button" class="studio-close" onclick="closeWhatsAppModal()">Tutup</button>
+      </div>
+
+      <div class="wa-box">
+        <div class="wa-top-row">
+          <span class="wa-status-pill" id="waModalBadge">Belum ditautkan</span>
+          <button type="button" class="btn-ghost" id="waToggleBtn" onclick="toggleWaConnection()">Tandai Tertaut</button>
+        </div>
+        <p class="wa-note">
+          Web statis tidak bisa menautkan sesi WhatsApp resmi secara otomatis. Tandai status perangkat jika perlu, lalu pilih stiker yang sudah dibuat di bawah untuk diunduh agar siap dikirim ke WA.
+        </p>
+      </div>
+
+      <div class="studio-field">
+        <label>Label / Nama Paket (Opsional)</label>
+        <input type="text" id="waPackLabel" class="studio-input" placeholder="Contoh: Stiker Nongkrong">
+      </div>
+
+      <div class="wa-section-title">
+        <h3>Pilih yang udah kita buat</h3>
+        <span class="wa-count" id="waSelectedCount">0 dipilih</span>
+      </div>
+
+      <div class="wa-pick-list" id="waStickerPickList"></div>
+
+      <div class="wa-footer-bar">
+        <button type="button" class="btn-secondary" onclick="downloadSelectedWa()">Unduh Terpilih</button>
+        <button type="button" class="btn-primary" onclick="finishWhatsAppSelection()">Selesai</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL STUDIO BUAT STIKER BARU -->
   <div class="studio-backdrop" id="studioModal">
     <div class="studio-modal">
       <div class="studio-head">
         <h2>Buat Stiker Baru</h2>
-        <button class="studio-close" onclick="closeStudio()">Tutup</button>
+        <button type="button" class="studio-close" onclick="closeStudio()">Tutup</button>
       </div>
 
       <div class="studio-tabs">
-        <button class="studio-tab active" data-mode="brat" onclick="switchMode('brat')">Brat</button>
-        <button class="studio-tab" data-mode="foto" onclick="switchMode('foto')">Foto</button>
-        <button class="studio-tab" data-mode="suara" onclick="switchMode('suara')">Suara</button>
-        <button class="studio-tab" data-mode="video" onclick="switchMode('video')">Video</button>
+        <button type="button" class="studio-tab active" data-mode="brat" onclick="switchMode('brat')">Brat</button>
+        <button type="button" class="studio-tab" data-mode="foto" onclick="switchMode('foto')">Foto</button>
+        <button type="button" class="studio-tab" data-mode="suara" onclick="switchMode('suara')">Suara</button>
+        <button type="button" class="studio-tab" data-mode="video" onclick="switchMode('video')">Video</button>
       </div>
 
       <!-- Mode Brat -->
@@ -629,6 +901,10 @@
 
       <!-- Mode Foto -->
       <div id="panel-foto" class="mode-panel" style="display:none;">
+        <div class="studio-field">
+          <label>Judul Stiker Foto</label>
+          <input type="text" id="photoTitle" class="studio-input" placeholder="Contoh: foto kocak">
+        </div>
         <div class="studio-field">
           <label>Pilih Foto (Otomatis Crop Persegi 512x512)</label>
           <input type="file" id="photoInput" class="studio-input" accept="image/*" onchange="handlePhoto(event)">
@@ -652,8 +928,8 @@
         </div>
         <div class="studio-actions">
           <button type="button" class="btn-secondary" id="recBtn" onclick="toggleRecord()">Rekam Suara</button>
-          <audio id="audioPreview" controls style="width:100%; margin-top:8px; display:none;"></audio>
         </div>
+        <audio id="audioPreview" controls style="width:100%; margin-top:10px; display:none;"></audio>
       </div>
 
       <!-- Mode Video -->
@@ -666,7 +942,7 @@
           <label>Upload File Video (MP4 / WEBM)</label>
           <input type="file" id="videoInput" class="studio-input" accept="video/*" onchange="handleVideoFile(event)">
         </div>
-        <video id="videoPreview" controls style="width:100%; max-height:180px; border-radius:10px; border:2px solid #1f2937; display:none;"></video>
+        <video id="videoPreview" controls style="width:100%; max-height:180px; margin-top:8px; border-radius:10px; border:2px solid #1f2937; display:none;"></video>
       </div>
 
       <div class="studio-actions">
@@ -682,10 +958,126 @@
     let currentMode = 'brat';
     let currentFilter = 'Semua';
     let stickers = [];
-    let uploadedImg = null;
+    let selectedWaIds = new Set();
+    let waConnected = false;
     let mediaUrl = null;
     let recorder = null;
     let chunks = [];
+
+    function openWhatsAppModal() {
+      document.getElementById('waModal').classList.add('open');
+      renderWhatsAppModal();
+    }
+
+    function closeWhatsAppModal() {
+      document.getElementById('waModal').classList.remove('open');
+    }
+
+    function toggleWaConnection() {
+      waConnected = !waConnected;
+      renderWhatsAppModal();
+    }
+
+    function toggleStickerPick(id) {
+      if (selectedWaIds.has(id)) {
+        selectedWaIds.delete(id);
+      } else {
+        selectedWaIds.add(id);
+      }
+      renderWhatsAppModal();
+    }
+
+    function renderWhatsAppModal() {
+      const badge = document.getElementById('waModalBadge');
+      const toggleBtn = document.getElementById('waToggleBtn');
+      const countEl = document.getElementById('waSelectedCount');
+      const listEl = document.getElementById('waStickerPickList');
+
+      if (waConnected) {
+        badge.textContent = 'Tertaut (Mode Manual)';
+        badge.classList.add('connected');
+        toggleBtn.textContent = 'Lepas Status';
+      } else {
+        badge.textContent = 'Belum ditautkan';
+        badge.classList.remove('connected');
+        toggleBtn.textContent = 'Tandai Tertaut';
+      }
+
+      countEl.textContent = `${selectedWaIds.size} dipilih`;
+
+      if (stickers.length === 0) {
+        listEl.innerHTML = `
+          <div class="wa-box" style="margin-bottom:0; text-align:center;">
+            <p class="wa-note">Belum ada stiker yang dibuat. Buat dulu lewat <strong>Buat stiker baru</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = stickers.map(item => {
+        const checked = selectedWaIds.has(item.id) ? 'checked' : '';
+        const thumb = item.preview
+          ? `<img class="wa-pick-thumb" src="${item.preview}" alt="${item.title}">`
+          : `<div class="wa-pick-thumb">${item.category.toUpperCase()}</div>`;
+
+        return `
+          <div class="wa-pick-item" onclick="toggleStickerPick(${item.id})">
+            <div class="wa-pick-left">
+              ${thumb}
+              <div class="wa-pick-info">
+                <div class="wa-pick-title">${item.title}</div>
+                <div class="wa-pick-cat">${item.category}</div>
+              </div>
+            </div>
+            <input type="checkbox" ${checked} onclick="event.stopPropagation(); toggleStickerPick(${item.id})">
+          </div>
+        `;
+      }).join('');
+    }
+
+    function downloadById(id) {
+      const item = stickers.find(s => s.id === id);
+      if (!item) return;
+      const link = document.createElement('a');
+      const safeName = item.title.toLowerCase().replace(/[^a-z0-9-_]+/gi, '-').replace(/^-|-$/g, '') || 'stiker';
+      if (item.preview) {
+        link.download = `${safeName}.png`;
+        link.href = item.preview;
+        link.click();
+      } else if (item.audio || item.video) {
+        link.download = `${safeName}`;
+        link.href = item.audio || item.video;
+        link.click();
+      }
+    }
+
+    function downloadSelectedWa() {
+      const chosen = stickers.filter(s => selectedWaIds.has(s.id));
+      if (chosen.length === 0) {
+        return alert('Pilih minimal satu stiker dulu.');
+      }
+      chosen.forEach((item, idx) => {
+        setTimeout(() => downloadById(item.id), idx * 150);
+      });
+    }
+
+    function finishWhatsAppSelection() {
+      const cardStatus = document.getElementById('waCardStatus');
+      const label = document.getElementById('waPackLabel').value.trim();
+      const count = selectedWaIds.size;
+
+      if (count > 0) {
+        cardStatus.textContent = label
+          ? `${label} (${count} dipilih)`
+          : `${count} stiker dipilih`;
+      } else if (waConnected) {
+        cardStatus.textContent = label ? `${label} • Tertaut` : 'Tertaut (Mode manual)';
+      } else {
+        cardStatus.textContent = 'Belum ditautkan';
+      }
+
+      closeWhatsAppModal();
+    }
 
     function openStudio(mode = 'brat') {
       document.getElementById('studioModal').classList.add('open');
@@ -693,6 +1085,10 @@
     }
 
     function closeStudio() {
+      if (recorder && recorder.state === 'recording') {
+        recorder.stop();
+        document.getElementById('recBtn').textContent = 'Rekam Suara';
+      }
       document.getElementById('studioModal').classList.remove('open');
     }
 
@@ -736,9 +1132,8 @@
 
       ctx.fillStyle = (bg === '#111827') ? '#ffffff' : '#111827';
       ctx.font = '500 54px Arial, sans-serif';
+      ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-
-      // Efek blur lembut ala gaya brat
       ctx.filter = 'blur(0.7px)';
 
       const words = text.split(/\s+/);
@@ -775,12 +1170,10 @@
       reader.onload = function(ev) {
         const img = new Image();
         img.onload = function() {
-          uploadedImg = img;
           const canvas = document.getElementById('stickerCanvas');
           const ctx = canvas.getContext('2d');
           ctx.clearRect(0, 0, 512, 512);
 
-          // Crop center persegi 1:1
           const side = Math.min(img.width, img.height);
           const sx = (img.width - side) / 2;
           const sy = (img.height - side) / 2;
@@ -861,22 +1254,28 @@
     }
 
     function saveSticker() {
+      const id = Date.now() + Math.floor(Math.random() * 1000);
+
       if (currentMode === 'brat') {
         const title = document.getElementById('bratText').value.trim() || 'Brat';
         stickers.unshift({
+          id,
           category: 'Brat',
           title,
           preview: document.getElementById('stickerCanvas').toDataURL('image/png')
         });
       } else if (currentMode === 'foto') {
+        const title = document.getElementById('photoTitle').value.trim() || 'Stiker Foto';
         stickers.unshift({
+          id,
           category: 'Foto',
-          title: 'Stiker Foto',
+          title,
           preview: document.getElementById('stickerCanvas').toDataURL('image/png')
         });
       } else if (currentMode === 'suara') {
         if (!mediaUrl) return alert('Upload atau rekam suara dulu.');
         stickers.unshift({
+          id,
           category: 'Suara',
           title: document.getElementById('audioName').value.trim() || 'Stiker Suara',
           audio: mediaUrl
@@ -884,6 +1283,7 @@
       } else if (currentMode === 'video') {
         if (!mediaUrl) return alert('Upload video dulu.');
         stickers.unshift({
+          id,
           category: 'Video',
           title: document.getElementById('videoName').value.trim() || 'Stiker Video',
           video: mediaUrl
@@ -926,7 +1326,7 @@
         } else if (item.video) {
           mediaHtml = `<video src="${item.video}" controls></video>`;
         } else if (item.audio) {
-          mediaHtml = `<audio src="${item.audio}" controls style="width:100%;"></audio>`;
+          mediaHtml = `<audio src="${item.audio}" controls></audio>`;
         }
 
         return `
@@ -934,6 +1334,7 @@
             <span class="sticker-badge">${item.category}</span>
             ${mediaHtml}
             <div class="sticker-meta">${item.title}</div>
+            <button type="button" class="btn-mini" onclick="downloadById(${item.id})">Unduh</button>
           </div>
         `;
       }).join('') + `</div>`;
