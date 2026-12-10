@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Gaya Khusus HP (< 768px) agar selaras dengan versi laptop tanpa mengubah style.css laptop -->
+  <!-- Gaya Khusus HP (< 768px) + Modal Studio -->
   <style>
     @media (max-width: 767.98px) {
       @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
@@ -25,7 +25,6 @@
         min-height: 100vh !important;
       }
 
-      /* Sembunyikan sidebar laptop di HP */
       .sidebar {
         display: none !important;
       }
@@ -246,7 +245,6 @@
         margin-top: 4px !important;
       }
 
-      /* Bottom Nav HP Simetris (Home, Tools, Atur) */
       .bottom-nav {
         position: fixed !important;
         bottom: 0 !important;
@@ -282,6 +280,190 @@
         border: 1.5px solid #1f2937 !important;
       }
     }
+
+    /* Gaya Modal Studio (Berlaku di HP & Laptop) */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .studio-backdrop.open {
+      display: flex;
+    }
+
+    .studio-modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 2px solid #1f2937;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 6px 6px 0px #1f2937;
+      color: #111827;
+    }
+
+    .studio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .studio-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .studio-close {
+      background: #f3f4f6;
+      border: 2px solid #1f2937;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .studio-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .studio-tab {
+      background: #ffffff;
+      border: 2px solid #1f2937;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px #1f2937;
+    }
+
+    .studio-tab.active {
+      background: #eab308;
+    }
+
+    .studio-field {
+      margin-bottom: 12px;
+    }
+
+    .studio-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .studio-input, .studio-select {
+      width: 100%;
+      border: 2px solid #1f2937;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      background: #f9fafb;
+    }
+
+    .preview-box {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    #stickerCanvas {
+      width: 220px;
+      height: 220px;
+      border: 2px solid #1f2937;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .studio-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: #4f46e5;
+      color: #ffffff;
+      border: 2px solid #1f2937;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px #1f2937;
+    }
+
+    .btn-secondary {
+      background: #eab308;
+      color: #111827;
+      border: 2px solid #1f2937;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px #1f2937;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    .sticker-item {
+      background: #ffffff;
+      border: 2px solid #1f2937;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 2px 2px 0px #1f2937;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .sticker-item img, .sticker-item video {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1.5px solid #1f2937;
+      background: #f3f4f6;
+    }
+
+    .sticker-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: #111827;
+      word-break: break-word;
+    }
+
+    .sticker-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      background: #e5e7eb;
+      border: 1px solid #1f2937;
+      border-radius: 6px;
+      padding: 2px 6px;
+      width: fit-content;
+    }
   </style>
 </head>
 <body>
@@ -295,7 +477,7 @@
         <p class="subtitle">by Zenix</p>
       </div>
 
-      <button class="sidebar-create-btn" onclick="alert('Menu Buat Stiker siap dibuka!')">
+      <button class="sidebar-create-btn" onclick="openStudio('brat')">
         <i data-lucide="plus"></i>
         <span>Buat Stiker Baru</span>
       </button>
@@ -334,7 +516,7 @@
         
         <!-- Baris Atas: Banner Utama + Kartu Menu -->
         <div class="top-grid">
-          <button class="hero-card" onclick="alert('Fitur Buat Stiker siap dikembangkan!')">
+          <button class="hero-card" onclick="openStudio('brat')">
             <div class="hero-text">
               <span class="hero-tag">STUDIO UTAMA</span>
               <h2>Buat stiker baru</h2>
@@ -358,7 +540,7 @@
               <span class="status-text">Belum ditautkan</span>
             </div>
 
-            <div class="grid-card">
+            <div class="grid-card" onclick="openStudio('foto')">
               <div class="card-top">
                 <div class="card-icon blue">
                   <i data-lucide="wrench"></i>
@@ -376,14 +558,14 @@
           <div class="section-header">
             <h3>Stiker terbaru</h3>
             <div class="filter-pills">
-              <button class="pill active">Semua</button>
-              <button class="pill">Suara</button>
-              <button class="pill">Brat</button>
-              <button class="pill">Foto</button>
+              <button class="pill active" onclick="setFilter('Semua', this)">Semua</button>
+              <button class="pill" onclick="setFilter('Suara', this)">Suara</button>
+              <button class="pill" onclick="setFilter('Brat', this)">Brat</button>
+              <button class="pill" onclick="setFilter('Foto', this)">Foto</button>
             </div>
           </div>
 
-          <div class="empty-box">
+          <div class="empty-box" id="recentContainer">
             <div class="empty-icon">
               <i data-lucide="sticker"></i>
             </div>
@@ -401,7 +583,7 @@
         <i data-lucide="home"></i>
         <span>Home</span>
       </a>
-      <a href="#" class="nav-item">
+      <a href="#" class="nav-item" onclick="event.preventDefault(); openStudio('foto');">
         <i data-lucide="wrench"></i>
         <span>Tools</span>
       </a>
@@ -413,8 +595,351 @@
 
   </div>
 
+  <!-- MODAL STUDIO BUAT STIKER BARU -->
+  <div class="studio-backdrop" id="studioModal">
+    <div class="studio-modal">
+      <div class="studio-head">
+        <h2>Buat Stiker Baru</h2>
+        <button class="studio-close" onclick="closeStudio()">Tutup</button>
+      </div>
+
+      <div class="studio-tabs">
+        <button class="studio-tab active" data-mode="brat" onclick="switchMode('brat')">Brat</button>
+        <button class="studio-tab" data-mode="foto" onclick="switchMode('foto')">Foto</button>
+        <button class="studio-tab" data-mode="suara" onclick="switchMode('suara')">Suara</button>
+        <button class="studio-tab" data-mode="video" onclick="switchMode('video')">Video</button>
+      </div>
+
+      <!-- Mode Brat -->
+      <div id="panel-brat" class="mode-panel">
+        <div class="studio-field">
+          <label>Teks Brat</label>
+          <input type="text" id="bratText" class="studio-input" placeholder="Ketik teks di sini..." value="udah beres nih" oninput="renderBrat()">
+        </div>
+        <div class="studio-field">
+          <label>Warna Latar</label>
+          <select id="bratBg" class="studio-select" onchange="renderBrat()">
+            <option value="#ffffff">Putih (Klasik)</option>
+            <option value="#8ace00">Hijau Brat</option>
+            <option value="#eab308">Kuning</option>
+            <option value="#111827">Hitam</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Mode Foto -->
+      <div id="panel-foto" class="mode-panel" style="display:none;">
+        <div class="studio-field">
+          <label>Pilih Foto (Otomatis Crop Persegi 512x512)</label>
+          <input type="file" id="photoInput" class="studio-input" accept="image/*" onchange="handlePhoto(event)">
+        </div>
+      </div>
+
+      <!-- Preview Canvas (untuk Brat & Foto) -->
+      <div id="canvasArea" class="preview-box">
+        <canvas id="stickerCanvas" width="512" height="512"></canvas>
+      </div>
+
+      <!-- Mode Suara -->
+      <div id="panel-suara" class="mode-panel" style="display:none;">
+        <div class="studio-field">
+          <label>Nama Stiker Suara</label>
+          <input type="text" id="audioName" class="studio-input" placeholder="Contoh: wkwk kocak">
+        </div>
+        <div class="studio-field">
+          <label>Upload File Audio (MP3 / WAV / OGG)</label>
+          <input type="file" id="audioInput" class="studio-input" accept="audio/*" onchange="handleAudioFile(event)">
+        </div>
+        <div class="studio-actions">
+          <button type="button" class="btn-secondary" id="recBtn" onclick="toggleRecord()">Rekam Suara</button>
+          <audio id="audioPreview" controls style="width:100%; margin-top:8px; display:none;"></audio>
+        </div>
+      </div>
+
+      <!-- Mode Video -->
+      <div id="panel-video" class="mode-panel" style="display:none;">
+        <div class="studio-field">
+          <label>Nama Stiker Video</label>
+          <input type="text" id="videoName" class="studio-input" placeholder="Contoh: klip lucu">
+        </div>
+        <div class="studio-field">
+          <label>Upload File Video (MP4 / WEBM)</label>
+          <input type="file" id="videoInput" class="studio-input" accept="video/*" onchange="handleVideoFile(event)">
+        </div>
+        <video id="videoPreview" controls style="width:100%; max-height:180px; border-radius:10px; border:2px solid #1f2937; display:none;"></video>
+      </div>
+
+      <div class="studio-actions">
+        <button type="button" class="btn-secondary" onclick="downloadCurrent()">Unduh</button>
+        <button type="button" class="btn-primary" onclick="saveSticker()">Simpan ke Stiker Terbaru</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     lucide.createIcons();
+
+    let currentMode = 'brat';
+    let currentFilter = 'Semua';
+    let stickers = [];
+    let uploadedImg = null;
+    let mediaUrl = null;
+    let recorder = null;
+    let chunks = [];
+
+    function openStudio(mode = 'brat') {
+      document.getElementById('studioModal').classList.add('open');
+      switchMode(mode);
+    }
+
+    function closeStudio() {
+      document.getElementById('studioModal').classList.remove('open');
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      mediaUrl = null;
+      document.querySelectorAll('.studio-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.mode === mode);
+      });
+      document.querySelectorAll('.mode-panel').forEach(p => {
+        p.style.display = 'none';
+      });
+      document.getElementById('panel-' + mode).style.display = 'block';
+
+      const showCanvas = (mode === 'brat' || mode === 'foto');
+      document.getElementById('canvasArea').style.display = showCanvas ? 'flex' : 'none';
+
+      if (mode === 'brat') renderBrat();
+      if (mode === 'foto') renderEmptyCanvas();
+    }
+
+    function renderEmptyCanvas() {
+      const canvas = document.getElementById('stickerCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f3f4f6';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = '#6b7280';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Pilih foto dulu', 256, 260);
+    }
+
+    function renderBrat() {
+      const canvas = document.getElementById('stickerCanvas');
+      const ctx = canvas.getContext('2d');
+      const text = (document.getElementById('bratText').value || 'brat').trim();
+      const bg = document.getElementById('bratBg').value;
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 512, 512);
+
+      ctx.fillStyle = (bg === '#111827') ? '#ffffff' : '#111827';
+      ctx.font = '500 54px Arial, sans-serif';
+      ctx.textBaseline = 'top';
+
+      // Efek blur lembut ala gaya brat
+      ctx.filter = 'blur(0.7px)';
+
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = '';
+      const maxWidth = 430;
+
+      for (const w of words) {
+        const testLine = line ? line + ' ' + w : w;
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) lines.push(line);
+
+      const lineHeight = 62;
+      const totalHeight = lines.length * lineHeight;
+      let y = Math.max(24, (512 - totalHeight) / 2);
+
+      for (const l of lines) {
+        ctx.fillText(l, 40, y);
+        y += lineHeight;
+      }
+      ctx.filter = 'none';
+    }
+
+    function handlePhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          uploadedImg = img;
+          const canvas = document.getElementById('stickerCanvas');
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, 512, 512);
+
+          // Crop center persegi 1:1
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, 512, 512);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAudioFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      mediaUrl = URL.createObjectURL(file);
+      const audio = document.getElementById('audioPreview');
+      audio.src = mediaUrl;
+      audio.style.display = 'block';
+      if (!document.getElementById('audioName').value) {
+        document.getElementById('audioName').value = file.name.replace(/\.[^/.]+$/, '');
+      }
+    }
+
+    async function toggleRecord() {
+      const btn = document.getElementById('recBtn');
+      if (!recorder || recorder.state === 'inactive') {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = [];
+          recorder = new MediaRecorder(stream);
+          recorder.ondataavailable = ev => chunks.push(ev.data);
+          recorder.onstop = () => {
+            const blob = new Blob(chunks, { type: 'audio/webm' });
+            mediaUrl = URL.createObjectURL(blob);
+            const audio = document.getElementById('audioPreview');
+            audio.src = mediaUrl;
+            audio.style.display = 'block';
+            if (!document.getElementById('audioName').value) {
+              document.getElementById('audioName').value = 'Rekaman Suara';
+            }
+          };
+          recorder.start();
+          btn.textContent = 'Stop Rekam';
+        } catch (err) {
+          alert('Izin mikrofon tidak tersedia atau ditolak.');
+        }
+      } else {
+        recorder.stop();
+        btn.textContent = 'Rekam Suara';
+      }
+    }
+
+    function handleVideoFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      mediaUrl = URL.createObjectURL(file);
+      const vid = document.getElementById('videoPreview');
+      vid.src = mediaUrl;
+      vid.style.display = 'block';
+      if (!document.getElementById('videoName').value) {
+        document.getElementById('videoName').value = file.name.replace(/\.[^/.]+$/, '');
+      }
+    }
+
+    function downloadCurrent() {
+      if (currentMode === 'brat' || currentMode === 'foto') {
+        const link = document.createElement('a');
+        link.download = `stiker-${currentMode}.png`;
+        link.href = document.getElementById('stickerCanvas').toDataURL('image/png');
+        link.click();
+      } else if (mediaUrl) {
+        const link = document.createElement('a');
+        link.download = `stiker-${currentMode}`;
+        link.href = mediaUrl;
+        link.click();
+      } else {
+        alert('Pilih atau buat media dulu sebelum mengunduh.');
+      }
+    }
+
+    function saveSticker() {
+      if (currentMode === 'brat') {
+        const title = document.getElementById('bratText').value.trim() || 'Brat';
+        stickers.unshift({
+          category: 'Brat',
+          title,
+          preview: document.getElementById('stickerCanvas').toDataURL('image/png')
+        });
+      } else if (currentMode === 'foto') {
+        stickers.unshift({
+          category: 'Foto',
+          title: 'Stiker Foto',
+          preview: document.getElementById('stickerCanvas').toDataURL('image/png')
+        });
+      } else if (currentMode === 'suara') {
+        if (!mediaUrl) return alert('Upload atau rekam suara dulu.');
+        stickers.unshift({
+          category: 'Suara',
+          title: document.getElementById('audioName').value.trim() || 'Stiker Suara',
+          audio: mediaUrl
+        });
+      } else if (currentMode === 'video') {
+        if (!mediaUrl) return alert('Upload video dulu.');
+        stickers.unshift({
+          category: 'Video',
+          title: document.getElementById('videoName').value.trim() || 'Stiker Video',
+          video: mediaUrl
+        });
+      }
+
+      renderRecent();
+      closeStudio();
+    }
+
+    function setFilter(category, el) {
+      currentFilter = category;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderRecent();
+    }
+
+    function renderRecent() {
+      const container = document.getElementById('recentContainer');
+      const filtered = currentFilter === 'Semua'
+        ? stickers
+        : stickers.filter(s => s.category === currentFilter);
+
+      if (filtered.length === 0) {
+        container.className = 'empty-box';
+        container.innerHTML = `
+          <div class="empty-icon"><i data-lucide="sticker"></i></div>
+          <p class="empty-title">Belum ada stiker</p>
+          <p class="empty-desc">Klik <strong>Buat stiker baru</strong> untuk mulai meracik stiker pertamamu.</p>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.className = '';
+      container.innerHTML = `<div class="sticker-grid">` + filtered.map(item => {
+        let mediaHtml = '';
+        if (item.preview) {
+          mediaHtml = `<img src="${item.preview}" alt="${item.title}">`;
+        } else if (item.video) {
+          mediaHtml = `<video src="${item.video}" controls></video>`;
+        } else if (item.audio) {
+          mediaHtml = `<audio src="${item.audio}" controls style="width:100%;"></audio>`;
+        }
+
+        return `
+          <div class="sticker-item">
+            <span class="sticker-badge">${item.category}</span>
+            ${mediaHtml}
+            <div class="sticker-meta">${item.title}</div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    renderBrat();
   </script>
 </body>
 </html>
