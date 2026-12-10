@@ -280,7 +280,6 @@
         border: 1.5px solid #1f2937 !important;
       }
 
-      /* Ruang nyaman di dalam modal & kartu stiker HP */
       .studio-modal {
         padding: 18px !important;
       }
@@ -391,7 +390,7 @@
 
     .studio-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 16px;
     }
@@ -400,7 +399,7 @@
       background: #ffffff;
       border: 2px solid #1f2937;
       border-radius: 10px;
-      padding: 8px 6px;
+      padding: 9px 8px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -604,7 +603,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -671,12 +670,6 @@
       border-radius: 8px;
       border: 1.5px solid #1f2937;
       background: #f3f4f6;
-      display: block;
-    }
-
-    .sticker-item audio {
-      width: 100%;
-      height: 36px;
       display: block;
     }
 
@@ -755,7 +748,7 @@
             <div class="hero-text">
               <span class="hero-tag">STUDIO UTAMA</span>
               <h2>Buat stiker baru</h2>
-              <p>Foto, video, suara, brat</p>
+              <p>Foto, brat, stiker suara</p>
             </div>
             <div class="hero-arrow">
               <i data-lucide="arrow-right"></i>
@@ -794,7 +787,7 @@
             <h3>Stiker terbaru</h3>
             <div class="filter-pills">
               <button class="pill active" onclick="setFilter('Semua', this)">Semua</button>
-              <button class="pill" onclick="setFilter('Suara', this)">Suara</button>
+              <button class="pill" onclick="setFilter('Stiker Suara', this)">Stiker Suara</button>
               <button class="pill" onclick="setFilter('Brat', this)">Brat</button>
               <button class="pill" onclick="setFilter('Foto', this)">Foto</button>
             </div>
@@ -830,7 +823,7 @@
 
   </div>
 
-  <!-- MODAL WHATSAPP (PERANGKAT TERTAUT + PILIH YANG UDAH KITA BUAT + SELESAI) -->
+  <!-- MODAL WHATSAPP -->
   <div class="studio-backdrop" id="waModal">
     <div class="studio-modal">
       <div class="studio-head">
@@ -844,13 +837,13 @@
           <button type="button" class="btn-ghost" id="waToggleBtn" onclick="toggleWaConnection()">Tandai Tertaut</button>
         </div>
         <p class="wa-note">
-          Web statis tidak bisa menautkan sesi WhatsApp resmi secara otomatis. Tandai status perangkat jika perlu, lalu pilih stiker yang sudah dibuat di bawah untuk diunduh agar siap dikirim ke WA.
+          Untuk masuk ke daftar stiker WA seperti di contoh, unduh file klip/stikernya lalu impor lewat aplikasi <em>sticker maker</em> di HP yang mendukung stiker bersuara.
         </p>
       </div>
 
       <div class="studio-field">
         <label>Label / Nama Paket (Opsional)</label>
-        <input type="text" id="waPackLabel" class="studio-input" placeholder="Contoh: Stiker Nongkrong">
+        <input type="text" id="waPackLabel" class="studio-input" placeholder="Contoh: Stiker Suara Nongkrong">
       </div>
 
       <div class="wa-section-title">
@@ -878,8 +871,7 @@
       <div class="studio-tabs">
         <button type="button" class="studio-tab active" data-mode="brat" onclick="switchMode('brat')">Brat</button>
         <button type="button" class="studio-tab" data-mode="foto" onclick="switchMode('foto')">Foto</button>
-        <button type="button" class="studio-tab" data-mode="suara" onclick="switchMode('suara')">Suara</button>
-        <button type="button" class="studio-tab" data-mode="video" onclick="switchMode('video')">Video</button>
+        <button type="button" class="studio-tab" data-mode="stiker-suara" onclick="switchMode('stiker-suara')">Stiker Suara</button>
       </div>
 
       <!-- Mode Brat -->
@@ -916,33 +908,20 @@
         <canvas id="stickerCanvas" width="512" height="512"></canvas>
       </div>
 
-      <!-- Mode Suara -->
-      <div id="panel-suara" class="mode-panel" style="display:none;">
+      <!-- Mode Stiker Suara -->
+      <div id="panel-stiker-suara" class="mode-panel" style="display:none;">
         <div class="studio-field">
           <label>Nama Stiker Suara</label>
-          <input type="text" id="audioName" class="studio-input" placeholder="Contoh: wkwk kocak">
+          <input type="text" id="soundStickerName" class="studio-input" placeholder="Contoh: cuman mau bilang">
         </div>
         <div class="studio-field">
-          <label>Upload File Audio (MP3 / WAV / OGG)</label>
-          <input type="file" id="audioInput" class="studio-input" accept="audio/*" onchange="handleAudioFile(event)">
+          <label>Pilih Klip Video / Media Bersuara (MP4 / WEBM)</label>
+          <input type="file" id="soundStickerInput" class="studio-input" accept="video/*" onchange="handleSoundStickerFile(event)">
         </div>
-        <div class="studio-actions">
-          <button type="button" class="btn-secondary" id="recBtn" onclick="toggleRecord()">Rekam Suara</button>
-        </div>
-        <audio id="audioPreview" controls style="width:100%; margin-top:10px; display:none;"></audio>
-      </div>
-
-      <!-- Mode Video -->
-      <div id="panel-video" class="mode-panel" style="display:none;">
-        <div class="studio-field">
-          <label>Nama Stiker Video</label>
-          <input type="text" id="videoName" class="studio-input" placeholder="Contoh: klip lucu">
-        </div>
-        <div class="studio-field">
-          <label>Upload File Video (MP4 / WEBM)</label>
-          <input type="file" id="videoInput" class="studio-input" accept="video/*" onchange="handleVideoFile(event)">
-        </div>
-        <video id="videoPreview" controls style="width:100%; max-height:180px; margin-top:8px; border-radius:10px; border:2px solid #1f2937; display:none;"></video>
+        <p class="wa-note" style="margin-bottom:8px;">
+          Unduh file klipnya lalu masukkan ke aplikasi <em>sticker maker</em> di HP untuk menjadikannya stiker bersuara di WhatsApp.
+        </p>
+        <video id="soundStickerPreview" controls style="width:100%; max-height:190px; margin-top:6px; border-radius:10px; border:2px solid #1f2937; display:none;"></video>
       </div>
 
       <div class="studio-actions">
@@ -960,9 +939,8 @@
     let stickers = [];
     let selectedWaIds = new Set();
     let waConnected = false;
-    let mediaUrl = null;
-    let recorder = null;
-    let chunks = [];
+    let soundStickerUrl = null;
+    let soundStickerExt = 'mp4';
 
     function openWhatsAppModal() {
       document.getElementById('waModal').classList.add('open');
@@ -1018,7 +996,7 @@
         const checked = selectedWaIds.has(item.id) ? 'checked' : '';
         const thumb = item.preview
           ? `<img class="wa-pick-thumb" src="${item.preview}" alt="${item.title}">`
-          : `<div class="wa-pick-thumb">${item.category.toUpperCase()}</div>`;
+          : `<div class="wa-pick-thumb">SUARA</div>`;
 
         return `
           <div class="wa-pick-item" onclick="toggleStickerPick(${item.id})">
@@ -1044,9 +1022,9 @@
         link.download = `${safeName}.png`;
         link.href = item.preview;
         link.click();
-      } else if (item.audio || item.video) {
-        link.download = `${safeName}`;
-        link.href = item.audio || item.video;
+      } else if (item.video) {
+        link.download = `${safeName}.${item.ext || 'mp4'}`;
+        link.href = item.video;
         link.click();
       }
     }
@@ -1085,16 +1063,11 @@
     }
 
     function closeStudio() {
-      if (recorder && recorder.state === 'recording') {
-        recorder.stop();
-        document.getElementById('recBtn').textContent = 'Rekam Suara';
-      }
       document.getElementById('studioModal').classList.remove('open');
     }
 
     function switchMode(mode) {
       currentMode = mode;
-      mediaUrl = null;
       document.querySelectorAll('.studio-tab').forEach(t => {
         t.classList.toggle('active', t.dataset.mode === mode);
       });
@@ -1184,56 +1157,19 @@
       reader.readAsDataURL(file);
     }
 
-    function handleAudioFile(e) {
+    function handleSoundStickerFile(e) {
       const file = e.target.files[0];
       if (!file) return;
-      mediaUrl = URL.createObjectURL(file);
-      const audio = document.getElementById('audioPreview');
-      audio.src = mediaUrl;
-      audio.style.display = 'block';
-      if (!document.getElementById('audioName').value) {
-        document.getElementById('audioName').value = file.name.replace(/\.[^/.]+$/, '');
-      }
-    }
+      soundStickerUrl = URL.createObjectURL(file);
+      const parts = file.name.split('.');
+      soundStickerExt = parts.length > 1 ? parts.pop().toLowerCase() : 'mp4';
 
-    async function toggleRecord() {
-      const btn = document.getElementById('recBtn');
-      if (!recorder || recorder.state === 'inactive') {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          chunks = [];
-          recorder = new MediaRecorder(stream);
-          recorder.ondataavailable = ev => chunks.push(ev.data);
-          recorder.onstop = () => {
-            const blob = new Blob(chunks, { type: 'audio/webm' });
-            mediaUrl = URL.createObjectURL(blob);
-            const audio = document.getElementById('audioPreview');
-            audio.src = mediaUrl;
-            audio.style.display = 'block';
-            if (!document.getElementById('audioName').value) {
-              document.getElementById('audioName').value = 'Rekaman Suara';
-            }
-          };
-          recorder.start();
-          btn.textContent = 'Stop Rekam';
-        } catch (err) {
-          alert('Izin mikrofon tidak tersedia atau ditolak.');
-        }
-      } else {
-        recorder.stop();
-        btn.textContent = 'Rekam Suara';
-      }
-    }
-
-    function handleVideoFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      mediaUrl = URL.createObjectURL(file);
-      const vid = document.getElementById('videoPreview');
-      vid.src = mediaUrl;
+      const vid = document.getElementById('soundStickerPreview');
+      vid.src = soundStickerUrl;
       vid.style.display = 'block';
-      if (!document.getElementById('videoName').value) {
-        document.getElementById('videoName').value = file.name.replace(/\.[^/.]+$/, '');
+
+      if (!document.getElementById('soundStickerName').value) {
+        document.getElementById('soundStickerName').value = file.name.replace(/\.[^/.]+$/, '');
       }
     }
 
@@ -1243,10 +1179,12 @@
         link.download = `stiker-${currentMode}.png`;
         link.href = document.getElementById('stickerCanvas').toDataURL('image/png');
         link.click();
-      } else if (mediaUrl) {
+      } else if (currentMode === 'stiker-suara' && soundStickerUrl) {
+        const nameInput = document.getElementById('soundStickerName').value.trim() || 'stiker-suara';
+        const safeName = nameInput.toLowerCase().replace(/[^a-z0-9-_]+/gi, '-').replace(/^-|-$/g, '') || 'stiker-suara';
         const link = document.createElement('a');
-        link.download = `stiker-${currentMode}`;
-        link.href = mediaUrl;
+        link.download = `${safeName}.${soundStickerExt}`;
+        link.href = soundStickerUrl;
         link.click();
       } else {
         alert('Pilih atau buat media dulu sebelum mengunduh.');
@@ -1272,21 +1210,14 @@
           title,
           preview: document.getElementById('stickerCanvas').toDataURL('image/png')
         });
-      } else if (currentMode === 'suara') {
-        if (!mediaUrl) return alert('Upload atau rekam suara dulu.');
+      } else if (currentMode === 'stiker-suara') {
+        if (!soundStickerUrl) return alert('Pilih klip video/media bersuara dulu.');
         stickers.unshift({
           id,
-          category: 'Suara',
-          title: document.getElementById('audioName').value.trim() || 'Stiker Suara',
-          audio: mediaUrl
-        });
-      } else if (currentMode === 'video') {
-        if (!mediaUrl) return alert('Upload video dulu.');
-        stickers.unshift({
-          id,
-          category: 'Video',
-          title: document.getElementById('videoName').value.trim() || 'Stiker Video',
-          video: mediaUrl
+          category: 'Stiker Suara',
+          title: document.getElementById('soundStickerName').value.trim() || 'Stiker Suara',
+          video: soundStickerUrl,
+          ext: soundStickerExt
         });
       }
 
@@ -1325,8 +1256,6 @@
           mediaHtml = `<img src="${item.preview}" alt="${item.title}">`;
         } else if (item.video) {
           mediaHtml = `<video src="${item.video}" controls></video>`;
-        } else if (item.audio) {
-          mediaHtml = `<audio src="${item.audio}" controls></audio>`;
         }
 
         return `
