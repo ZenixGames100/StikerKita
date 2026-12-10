@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stiker Suara - by Zenix</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+    
+    <!-- SIDEBAR (Laptop / Desktop) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>Stiker Suara</h1>
+        <p class="subtitle">by Zenix</p>
+      </div>
+
+      <button class="sidebar-create-btn" onclick="alert('Menu Buat Stiker siap dibuka!')">
+        <i data-lucide="plus"></i>
+        <span>Buat Stiker Baru</span>
+      </button>
+
+      <nav class="sidebar-menu">
+        <a href="#" class="side-link active">
+          <i data-lucide="home"></i>
+          <span>Home</span>
+        </a>
+        <a href="#" class="side-link">
+          <i data-lucide="wrench"></i>
+          <span>Tools</span>
+        </a>
+        <a href="#" class="side-link">
+          <i data-lucide="layers"></i>
+          <span>Paket Stiker</span>
+        </a>
+        <a href="#" class="side-link">
+          <i data-lucide="settings"></i>
+          <span>Pengaturan</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="version-badge">v1.0 • Web Studio</div>
+      </div>
+    </aside>
+
+    <!-- AREA UTAMA -->
+    <div class="main-area">
+      
+      <!-- Header Khusus HP -->
+      <header class="mobile-header">
+        <h1>Stiker Suara</h1>
+        <p class="subtitle">by Zenix</p>
+      </header>
+
+      <!-- Konten Dashboard -->
+      <main class="dashboard-content">
+        
+        <!-- Baris Atas: Banner Utama + Kartu Menu -->
+        <div class="top-grid">
+          <button class="hero-card" onclick="alert('Fitur Buat Stiker siap dikembangkan!')">
+            <div class="hero-text">
+              <span class="hero-tag">STUDIO UTAMA</span>
+              <h2>Buat stiker baru</h2>
+              <p>Foto, video, suara, brat</p>
+            </div>
+            <div class="hero-arrow">
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </button>
+
+          <!-- Grid Kartu Menu (WhatsApp & Tools) -->
+          <section class="menu-grid">
+            <div class="grid-card">
+              <div class="card-top">
+                <div class="card-icon green">
+                  <i data-lucide="message-circle"></i>
+                </div>
+                <span class="badge-mini">WA</span>
+              </div>
+              <h3>WhatsApp</h3>
+              <span class="status-text">Belum ditautkan</span>
+            </div>
+
+            <div class="grid-card">
+              <div class="card-top">
+                <div class="card-icon blue">
+                  <i data-lucide="wrench"></i>
+                </div>
+                <span class="badge-mini">ALAT</span>
+              </div>
+              <h3>Tools</h3>
+              <span class="status-text">Unduh, potong, foto</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bagian Stiker Terbaru -->
+        <section class="recent-section">
+          <div class="section-header">
+            <h3>Stiker terbaru</h3>
+            <div class="filter-pills">
+              <button class="pill active">Semua</button>
+              <button class="pill">Suara</button>
+              <button class="pill">Brat</button>
+              <button class="pill">Foto</button>
+            </div>
+          </div>
+
+          <div class="empty-box">
+            <div class="empty-icon">
+              <i data-lucide="sticker"></i>
+            </div>
+            <p class="empty-title">Belum ada stiker</p>
+            <p class="empty-desc">Klik <strong>Buat stiker baru</strong> untuk mulai meracik stiker pertamamu.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- NAVIGASI BAWAH (HP) -->
+    <nav class="bottom-nav">
+      <a href="#" class="nav-item active">
+        <i data-lucide="home"></i>
+        <span>Home</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="wrench"></i>
+        <span>Tools</span>
+      </a>
+      
+      <button class="fab-btn" title="Buat Stiker">
+        <i data-lucide="plus"></i>
+      </button>
+
+      <a href="#" class="nav-item">
+        <i data-lucide="layers"></i>
+        <span>Paket</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="settings"></i>
+        <span>Atur</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

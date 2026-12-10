@@ -1,0 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: #f3f4f6;
+  color: #111827;
+  min-height: 100vh;
+}
+
+/* =========================================
+   TAMPILAN DEFAULT (HP / MOBILE < 768px)
+   ========================================= */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 85px;
+}
+
+.sidebar,
+.hero-tag,
+.badge-mini,
+.filter-pills,
+.empty-icon,
+.empty-desc {
+  display: none;
+}
+
+.mobile-header {
+  padding: 26px 20px 16px;
+}
+
+.mobile-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.dashboard-content {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.top-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Banner Kuning */
+.hero-card {
+  width: 100%;
+  background-color: #eab308;
+  border: 2px solid #1f2937;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #1f2937;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.hero-card:hover {
+  background-color: #facc15;
+}
+
+.hero-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1f2937;
+}
+
+.hero-text h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.hero-text p {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  margin-top: 3px;
+}
+
+.hero-arrow svg {
+  width: 22px;
+  height: 22px;
+  color: #111827;
+}
+
+/* Grid Kartu Menu (2 kolom di HP) */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.grid-card {
+  background-color: #ffffff;
+  border: 2px solid #1f2937;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #1f2937;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.grid-card:hover {
+  background-color: #f9fafb;
+}
+
+.grid-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1f2937;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card-icon.green svg {
+  color: #16a34a;
+}
+
+.card-icon.blue svg {
+  color: #4f46e5;
+}
+
+.grid-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.grid-card .status-text {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+/* Stiker Terbaru */
+.section-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.empty-box {
+  background-color: #ffffff;
+  border: 2px solid #1f2937;
+  border-radius: 14px;
+  padding: 20px;
+  font-size: 13px;
+  color: #6b7280;
+  box-shadow: 3px 3px 0px #1f2937;
+}
+
+/* Bottom Nav HP */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border-top: 2px solid #1f2937;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 10px;
+  z-index: 50;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-item.active {
+  background-color: #c7d2fe;
+  color: #1e1b4b;
+  border: 1.5px solid #1f2937;
+}
+
+.fab-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #4f46e5;
+  border: 2px solid #1f2937;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -28px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #1f2937;
+}
+
+.fab-btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* =========================================
+   TAMPILAN LAPTOP / DESKTOP (>= 768px)
+   ========================================= */
+@media (min-width: 768px) {
+  .mobile-header,
+  .bottom-nav {
+    display: none;
+  }
+
+  .app-layout {
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+
+  /* Sidebar Kiri */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    background-color: #ffffff;
+    border-right: 2px solid #1f2937;
+    padding: 28px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+  }
+
+  .sidebar-brand h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .sidebar-create-btn {
+    margin-top: 24px;
+    width: 100%;
+    background-color: #4f46e5;
+    color: #ffffff;
+    border: 2px solid #1f2937;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px #1f2937;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .sidebar-create-btn:hover {
+    background-color: #4338ca;
+  }
+
+  .sidebar-create-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #1f2937;
+  }
+
+  .sidebar-create-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sidebar-menu {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .side-link svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .side-link:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+  }
+
+  .side-link.active {
+    background-color: #c7d2fe;
+    color: #1e1b4b;
+    border: 2px solid #1f2937;
+    box-shadow: 2px 2px 0px #1f2937;
+  }
+
+  .sidebar-footer {
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .version-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+  }
+
+  /* Area Utama Kanan */
+  .main-area {
+    margin-left: 260px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Konten Dashboard Laptop */
+  .dashboard-content {
+    padding: 28px 32px;
+    max-width: 1200px;
+    width: 100%;
+    gap: 28px;
+  }
+
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.9fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px;
+    min-height: 200px;
+    box-shadow: 4px 4px 0px #1f2937;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background-color: #111827;
+    color: #facc15;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+
+  .hero-text h2 {
+    font-size: 24px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .hero-arrow {
+    align-self: flex-end;
+    background-color: #ffffff;
+    border: 2px solid #1f2937;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 2 kartu berdampingan mengisi tinggi banner */
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    height: 100%;
+  }
+
+  .grid-card {
+    padding: 20px;
+    justify-content: space-between;
+    height: 100%;
+    box-shadow: 4px 4px 0px #1f2937;
+  }
+
+  .badge-mini {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background-color: #f3f4f6;
+    border: 1.5px solid #1f2937;
+    color: #374151;
+  }
+
+  .grid-card h3 {
+    font-size: 17px;
+  }
+
+  /* Stiker Terbaru di Laptop */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .section-header h3 {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pill {
+    background-color: #ffffff;
+    border: 2px solid #1f2937;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #1f2937;
+  }
+
+  .pill.active {
+    background-color: #eab308;
+  }
+
+  .empty-box {
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 4px 4px 0px #1f2937;
+  }
+
+  .empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: #f3f4f6;
+    border: 2px solid #1f2937;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    color: #111827;
+  }
+
+  .empty-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .empty-desc {
+    display: block;
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+}
